@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko HP - Sample</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0ea5a4;
+      --muted:#6b7280;
+      --card-bg:#ffffff;
+      --page-bg:#f3f4f6;
+      --radius:12px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--page-bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    /* Header */
+    .header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(135deg, var(--accent), #06b6d4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.08);
+    }
+    h1{font-size:18px; margin:0}
+    p.lead{margin:0; color:var(--muted); font-size:13px}
+
+    /* Controls */
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .search{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:white;
+      padding:8px 12px;
+      border-radius:999px;
+      box-shadow:0 2px 6px rgba(2,6,23,0.06);
+      width:320px;
+      max-width:40vw;
+    }
+    .search input{
+      border:0; outline:0; font-size:14px; width:100%;
+    }
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 12px rgba(14,165,164,0.12);
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(14,165,164,0.12);
+      box-shadow:none;
+    }
+
+    /* Layout */
+    .container{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+      align-items:start;
+    }
+    @media (max-width:920px){
+      .container{grid-template-columns:1fr}
+    }
+
+    /* Product area */
+    .catalog{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:0 6px 14px rgba(2,6,23,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:260px;
+    }
+    .thumb{
+      height:140px;
+      border-radius:10px;
+      background-size:cover;
+      background-position:center;
+      box-shadow:inset 0 -40px 60px rgba(0,0,0,0.05);
+    }
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .title{font-weight:600; font-size:15px}
+    .price{font-weight:700; color:var(--accent)}
+    .desc{font-size:13px; color:var(--muted)}
+    .card button{margin-top:auto}
+
+    /* Sidebar / Cart */
+    .sidebar{
+      position:sticky;
+      top:24px;
+      align-self:start;
+    }
+    .cart{
+      background:white;
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 8px 20px rgba(2,6,23,0.06);
+    }
+    .cart h3{margin:0 0 8px 0}
+    .cart-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding-right:6px}
+    .cart-item{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border-radius:8px;
+      padding:8px;
+      background:linear-gradient(180deg,#fbfeff, #ffffff);
+    }
+    .ci-thumb{width:56px;height:44px;border-radius:8px;background-size:cover;background-position:center;flex-shrink:0}
+    .ci-info{flex:1}
+    .ci-title{font-weight:600; font-size:13px}
+    .ci-meta{font-size:13px;color:var(--muted)}
+    .ci-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+    .small{font-size:13px}
+    .total{
+      display:flex;
+      justify-content:space-between;
+      margin-top:12px;
+      align-items:center;
+      font-weight:700;
+      font-size:16px;
+    }
+
+    /* Footer */
+    footer{margin-top:20px; color:var(--muted); font-size:13px; text-align:center}
+    /* Tiny helpers */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .badge{
+      background:#ecfeff;
+      color:var(--accent);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">HP</div>
+      <div>
+        <h1>Toko HP Sample</h1>
+        <p class="lead">Penjualan handphone & aksesoris — coba fitur keranjangnya</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden style="opacity:.6"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5"></circle></svg>
+        <input id="q" placeholder="Cari merk atau model, contoh: Samsung" aria-label="search">
+        <button class="btn ghost" onclick="applySearch()">Cari</button>
+      </div>
+
+      <button class="btn" onclick="toggleCart()">
+        Keranjang <span id="cartCount" style="margin-left:8px;background:rgba(255,255,255,0.12);padding:4px 8px;border-radius:999px;font-weight:700">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Produk</h2>
+        <div class="muted small">Menampilkan <span id="showCount">0</span> produk</div>
+      </div>
+
+      <div id="catalog" class="catalog" aria-live="polite"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="cart" id="cartPanel" aria-hidden="true">
+        <h3>Keranjang</h3>
+        <div id="cartList" class="cart-list">
+          <div class="muted">Keranjang kosong</div>
+        </div>
+
+        <div class="total" style="border-top:1px dashed #eef2f7;padding-top:12px">
+          <div>Total</div>
+          <div id="cartTotal">Rp0</div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px">
+          <button class="btn" onclick="checkout()">Checkout</button>
+          <button class="btn ghost" onclick="clearCart()">Kosongkan</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Toko HP Sample — dibuat untuk demo.
+  </footer>
+
+  <script>
+    // Data produk sample
+    const PRODUCTS = [
+      {id:1, title:"Samsung Galaxy A54", price:4499000, desc:"6.4\" AMOLED • 8GB RAM • 128GB", img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d4b1a3e"},
+      {id:2, title:"Xiaomi Redmi Note 12", price:2999000, desc:"6.67\" • 6GB RAM • 128GB", img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3fe9e87f"},
+      {id:3, title:"iPhone 13", price:12999000, desc:"6.1\" Super Retina • 128GB", img:"https://images.unsplash.com/photo-1523475496153-3d6cc0efb97d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5a6be3b6"},
+      {id:4, title:"Realme 11 Pro", price:3999000, desc:"6.7\" • 8GB RAM • 256GB", img:"https://images.unsplash.com/photo-1510557880182-3cc8b5b45f74?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=c8c1a3bb"},
+      {id:5, title:"Vivo Y76", price:2899000, desc:"6.58\" • 8GB RAM • 128GB", img:"https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7eb4d6c1"},
+      {id:6, title:"OPPO Reno9", price:4599000, desc:"6.4\" • 8GB RAM • 256GB", img:"https://images.unsplash.com/photo-1539885601157-7c7c72f8f5b3?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a9b2bda"}
+    ];
+
+    // Simple cart stored in-memory
+    let cart = {};
+
+    // Utilities
+    function formatRp(v){
+      return 'Rp' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    // Render catalog
+    const catalogEl = document.getElementById('catalog');
+    const showCountEl = document.getElementById('showCount');
+    function renderCatalog(list = PRODUCTS){
+      catalogEl.innerHTML = '';
+      if(!list.length){
+        catalogEl.innerHTML = '<div style="grid-column:1/-1;padding:20px;background:white;border-radius:12px;text-align:center">Tidak ada produk</div>';
+      }
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb" style="background-image:url('${p.img}')"></div>
+          <div class="meta">
+            <div class="title">${p.title}</div>
+            <div class="price">${formatRp(p.price)}</div>
+          </div>
+          <div class="desc">${p.desc}</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" onclick="addToCart(${p.id})">Tambahkan</button>
+            <button class="btn ghost" onclick="quickView(${p.id})">Lihat</button>
+          </div>
+        `;
+        catalogEl.appendChild(card);
+      });
+      showCountEl.textContent = list.length;
+    }
+
+    // Search
+    function applySearch(){
+      const q = (document.getElementById('q').value||'').trim().toLowerCase();
+      if(!q){ renderCatalog(); return; }
+      const filtered = PRODUCTS.filter(p=> (p.title+p.desc).toLowerCase().includes(q));
+      renderCatalog(filtered);
+    }
+
+    // Cart functions
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      if(!cart[id]) cart[id] = {...p, qty:0};
+      cart[id].qty++;
+      renderCart();
+      flashCount();
+    }
+    function removeFromCart(id){
+      delete cart[id];
+      renderCart();
+    }
+    function changeQty(id, delta){
+      if(!cart[id]) return;
+      cart[id].qty += delta;
+      if(cart[id].qty <= 0) removeFromCart(id);
+      renderCart();
+    }
+    function clearCart(){
+      cart = {};
+      renderCart();
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      list.innerHTML = '';
+      const ids = Object.keys(cart);
+      if(!ids.length){
+        list.innerHTML = '<div class="muted">Keranjang kosong</div>';
+        document.getElementById('cartTotal').textContent = formatRp(0);
+        document.getElementById('cartCount').textContent = 0;
+        return;
+      }
+      let total = 0;
+      ids.forEach(k=>{
+        const it = cart[k];
+        total += it.price * it.qty;
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <div class="ci-thumb" style="background-image:url('${it.img}')"></div>
+          <div class="ci-info">
+            <div class="ci-title">${it.title}</div>
+            <div class="ci-meta">${formatRp(it.price)} • x${it.qty}</div>
+          </div>
+          <div class="ci-actions">
+            <div style="display:flex;gap:6px">
+              <button class="btn ghost" onclick="changeQty(${it.id}, -1)">-</button>
+              <button class="btn ghost" onclick="changeQty(${it.id}, 1)">+</button>
+            </div>
+            <button class="btn ghost" style="font-size:12px" onclick="removeFromCart(${it.id})">Hapus</button>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+      document.getElementById('cartTotal').textContent = formatRp(total);
+      document.getElementById('cartCount').textContent = ids.reduce((s,k)=>s+cart[k].qty,0);
+    }
+
+    function toggleCart(){
+      const panel = document.getElementById('cartPanel');
+      const hidden = panel.getAttribute('aria-hidden') === 'true';
+      panel.setAttribute('aria-hidden', hidden ? 'false' : 'true');
+      panel.style.display = hidden ? 'block' : 'none';
+    }
+
+    // Quick view (simple alert modal)
+    function quickView(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      alert(${p.title}\n\n${p.desc}\nHarga: ${formatRp(p.price)});
+    }
+
+    function checkout(){
+      const items = Object.values(cart);
+      if(items.length===0){
+        alert('Keranjang kosong. Tambahkan produk dulu.');
+        return;
+      }
+      let summary = 'Ringkasan pesanan:\\n\\n';
+      items.forEach(it=>{
+        summary += ${it.title} x${it.qty} — ${formatRp(it.price*it.qty)}\\n;
+      });
+      summary += '\\nTotal: ' + document.getElementById('cartTotal').textContent;
+      // for demo, just confirm
+      if(confirm(summary + '\\n\\nLanjutkan checkout?')){
+        alert('Terima kasih! Pesanan berhasil (demo).');
+        clearCart();
+      }
+    }
+
+    function flashCount(){
+      const el = document.getElementById('cartCount');
+      el.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:250});
+    }
+
+    // Initialize
+    (function init(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderCatalog();
+      renderCart();
+      // hide cart on small screens initially
+      if(window.innerWidth < 920){
+        document.getElementById('cartPanel').style.display = 'none';
+        document.getElementById('cartPanel').setAttribute('aria-hidden','true');
+      }
+    })();
+
+    // enter key search
+    document.getElementById('q').addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') applySearch();
+    });
+  </script>
+</body>
+</html>
